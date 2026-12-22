@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aulia's Blossom Nails — Editorial Katalog & Nail Buffet</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            porcelain: '#FAF7F5',
+            espresso: '#231D1B',
+            muted: '#6E625D',
+            blossom: '#B86B77',
+            'blossom-dark': '#9A535F',
+            tint: '#F3E7E9',
+            line: '#EAE2DD',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F5;
+      color: #231D1B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial hairline border */
+    .hairline {
+      border: 1px solid #EAE2DD;
+    }
+
+    /* Subtle botanical nail art visual gradients */
+    .art-hero {
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 48%),
+        radial-gradient(circle at 75% 78%, rgba(184, 107, 119, 0.24) 0%, rgba(184, 107, 119, 0) 55%),
+        linear-gradient(155deg, #F8EFF1 0%, #EEDCE0 48%, #E6CDD2 100%);
+    }
+
+    .art-crimson {
+      background: radial-gradient(circle at 30% 25%, #e8a5af 0%, transparent 45%), linear-gradient(145deg, #9b2c3c 0%, #6d1925 60%, #4d111a 100%);
+    }
+    .art-purely {
+      background: radial-gradient(circle at 70% 25%, #ffffff 0%, transparent 50%), linear-gradient(145deg, #f9f0ed 0%, #eddcd6 55%, #e3cec7 100%);
+    }
+    .art-aurora {
+      background: radial-gradient(circle at 30% 30%, #ffe6f2 0%, transparent 42%), radial-gradient(circle at 75% 65%, #e4d8f7 0%, transparent 50%), linear-gradient(135deg, #f2dde6 0%, #d8c7df 100%);
+    }
+    .art-tiger {
+      background: radial-gradient(circle at 25% 25%, #f5f5f7 0%, transparent 45%), linear-gradient(140deg, #c9cbd1 0%, #8e929b 52%, #4a4c52 100%);
+    }
+    .art-cherry {
+      background: radial-gradient(circle at 65% 20%, #ffd6de 0%, transparent 45%), linear-gradient(145deg, #f5dde2 0%, #dc8a98 55%, #b84b5f 100%);
+    }
+    .art-blossom {
+      background: radial-gradient(circle at 40% 30%, #fffaf8 0%, transparent 48%), linear-gradient(145deg, #f7e6ea 0%, #eccbd2 55%, #dfb2bc 100%);
+    }
+
+    /* Smooth underline tab indicator */
+    .tab-btn {
+      position: relative;
+      padding-bottom: 10px;
+      color: #6E625D;
+      transition: color 0.2s ease;
+    }
+    .tab-btn:hover {
+      color: #231D1B;
+    }
+    .tab-btn.active {
+      color: #231D1B;
+      font-weight: 600;
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: #B86B77;
+      border-radius: 999px;
+    }
+
+    /* Hide scrollbar for horizontal tab scroll on small screens */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Modal animation */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalIn 0.25s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-porcelain text-espresso overflow-x-hidden">
+
+  <!-- Sticky Frosted Header (72px) -->
+  <header class="sticky top-0 z-40 h-[72px] bg-porcelain/85 backdrop-blur-md border-b border-line">
+    <div class="max-w-[1180px] mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#home" class="font-serif text-[22px] sm:text-[24px] font-semibold tracking-[0.04em] text-espresso whitespace-nowrap">
+        Aulia's Blossom Nails
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-8 text-[14px] text-muted">
+        <a href="#katalog" class="hover:text-espresso transition-colors">Katalog</a>
+        <a href="#pricelist" class="hover:text-espresso transition-colors">Nail Buffet</a>
+        <a href="#story" class="hover:text-espresso transition-colors">Cerita</a>
+        <a href="#booking" class="hover:text-espresso transition-colors">Kontak</a>
+      </nav>
+
+      <!-- CTA + Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://wa.me/628xxxxxxxxxx?text=Halo%20Aulia%27s%20Blossom%20Nails%2C%20aku%20mau%20booking%20jadwal%20%2F%20konsultasi%20desain."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blossom hover:bg-blossom-dark text-white text-[13px] sm:text-[14px] font-medium transition-colors whitespace-nowrap"
+        >
+          <span>Booking WA</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+
+        <button id="mobileMenuBtn" aria-label="Buka menu" class="md:hidden p-2 rounded-full hairline bg-white text-espresso">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-porcelain border-b border-line px-6 py-4">
+      <div class="flex flex-col gap-3 text-[15px] text-muted">
+        <a href="#katalog" class="mobile-link py-1 hover:text-espresso">Katalog</a>
+        <a href="#pricelist" class="mobile-link py-1 hover:text-espresso">Nail Buffet</a>
+        <a href="#story" class="mobile-link py-1 hover:text-espresso">Cerita</a>
+        <a href="#booking" class="mobile-link py-1 hover:text-espresso">Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION (#home) -->
+    <section id="home" class="max-w-[1180px] mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
+          <p class="uppercase tracking-[0.18em] text-[12px] font-semibold text-blossom mb-4">
+            Atelier Katalog · Custom Nail Art
+          </p>
+          <h1 class="font-serif text-[44px] sm:text-[58px] lg:text-[68px] font-semibold leading-[1.03] tracking-[-0.02em] text-espresso mb-6">
+            Tangan rapi, sentuhan bunga yang bikin jatuh cinta.
+          </h1>
+          <p class="text-muted text-[16px] sm:text-[17px] leading-[1.7] max-w-[50ch] mb-8">
+            Kurasi desain nail art dan <em>press-on sets</em> yang dibuat personal untuk keseharian hingga hari spesialmu.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <a href="#katalog" class="px-7 py-3.5 rounded-full bg-blossom hover:bg-blossom-dark text-white text-[14px] font-medium transition-colors">
+              Jelajahi Katalog
+            </a>
+            <a href="#pricelist" class="px-7 py-3.5 rounded-full bg-white hairline hover:border-blossom text-espresso text-[14px] font-medium transition-colors">
+              Nail Buffet
+            </a>
+          </div>
+          <p class="mt-6 text-[13px] text-muted flex items-center gap-2">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-blossom"></span>
+            Ukuran kuku, bentuk, dan detail desain dikonsultasikan langsung bersama admin.
+          </p>
+        </div>
+
+        <!-- Right Visual Editorial 4:5 -->
+        <div class="lg:col-span-5">
+          <div class="relative aspect-[4/5] w-full rounded-[24px] art-hero hairline overflow-hidden flex items-center justify-center p-6">
+            <!-- Botanical Editorial SVG Illustration -->
+            <svg viewBox="0 0 320 400" class="w-full h-full opacity-90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Delicate arch frame -->
+              <rect x="26" y="26" width="268" height="348" rx="134" stroke="#B86B77" stroke-opacity="0.35" stroke-width="1"/>
+              <!-- Botanical stem -->
+              <path d="M160 318 C158 250 172 195 162 128" stroke="#8C6B6E" stroke-width="1.3" stroke-linecap="round"/>
+              <!-- Soft blossom petals -->
+              <g transform="translate(162, 128)">
+                <ellipse cx="0" cy="-26" rx="16" ry="26" fill="#FFFFFF" fill-opacity="0.72" stroke="#B86B77" stroke-opacity="0.4" stroke-width="0.9"/>
+                <ellipse cx="24" cy="-8" rx="16" ry="24" transform="rotate(72 24 -8)" fill="#FFFFFF" fill-opacity="0.65" stroke="#B86B77" stroke-opacity="0.4" stroke-width="0.9"/>
+                <ellipse cx="15" cy="21" rx="15" ry="23" transform="rotate(144 15 21)" fill="#F9ECEF" fill-opacity="0.8" stroke="#B86B77" stroke-opacity="0.4" stroke-width="0.9"/>
+                <ellipse cx="-15" cy="21" rx="15" ry="23" transform="rotate(-144 -15 21)" fill="#F9ECEF" fill-opacity="0.8" stroke="#B86B77" stroke-opacity="0.4" stroke-width="0.9"/>
+                <ellipse cx="-24" cy="-8" rx="16" ry="24" transform="rotate(-72 -24 -8)" fill="#FFFFFF" fill-opacity="0.65" stroke="#B86B77" stroke-opacity="0.4" stroke-width="0.9"/>
+                <circle cx="0" cy="0" r="8" fill="#B86B77" fill-opacity="0.45"/>
+                <circle cx="0" cy="0" r="3" fill="#FFFFFF"/>
+              </g>
+              <!-- Stylized glossy nail shapes -->
+              <g transform="translate(108, 222) rotate(-14)">
+                <rect x="0" y="0" width="32" height="58" rx="16" fill="#FFFFFF" fill-opacity="0.78" stroke="#B86B77" stroke-opacity="0.35"/>
+                <path d="M9 12 C9 7 14 6 16 6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(184, 212) rotate(12)">
+                <rect x="0" y="0" width="30" height="56" rx="15" fill="#F3D8DD" fill-opacity="0.85" stroke="#B86B77" stroke-opacity="0.4"/>
+                <circle cx="15" cy="26" r="3.5" fill="#FFFFFF" fill-opacity="0.9"/>
+              </g>
+              <text x="160" y="346" text-anchor="middle" fill="#6E625D" font-family="Cormorant Garamond, serif" font-size="15" font-style="italic" letter-spacing="0.06em">Let Your Nails Blossom</text>
+            </svg>
+
+            <!-- Floating Badge -->
+            <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-white/95 backdrop-blur-sm hairline rounded-2xl px-5 py-3.5">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-blossom font-semibold mb-0.5">Nail Buffet</p>
+              <p class="text-[15px] font-semibold text-espresso tabular-nums">Rp40.000 – Rp200.000</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG DESAIN (#katalog) -->
+    <section id="katalog" class="max-w-[1180px] mx-auto px-5 sm:px-8 py-14 sm:py-20 border-t border-line">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="uppercase tracking-[0.16em] text-[12px] font-semibold text-blossom mb-2">Kurasi Desain</p>
+          <h2 class="font-serif text-[36px] sm:text-[44px] font-semibold leading-[1.1] text-espresso">
+            Temukan gaya yang paling kamu
+          </h2>
+        </div>
+        <p class="text-muted text-[15px] max-w-[38ch]">
+          Semua desain bisa disesuaikan dengan <em>mood</em>, bentuk, dan panjang kuku favoritmu.
+        </p>
+      </div>
+
+      <!-- Filter Bar Underline Tabs -->
+      <div class="border-b border-line mb-10 overflow-x-auto no-scrollbar">
+        <div id="catalogTabs" class="flex items-center gap-7 sm:gap-9 min-w-max text-[14px]">
+          <button type="button" data-filter="Semua" class="tab-btn active">Semua</button>
+          <button type="button" data-filter="Minimalis" class="tab-btn">Minimalis</button>
+          <button type="button" data-filter="3D & Charm" class="tab-btn">3D &amp; Charm</button>
+          <button type="button" data-filter="Glam" class="tab-btn">Glam</button>
+          <button type="button" data-filter="Purely Classic" class="tab-btn">Purely Classic</button>
+        </div>
+      </div>
+
+      <!-- Catalog Grid -->
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- PRICE LIST - NAIL BUFFET (#pricelist) -->
+    <section id="pricelist" class="max-w-[1180px] mx-auto px-5 sm:px-8 py-14 sm:py-20 border-t border-line">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="uppercase tracking-[0.16em] text-[12px] font-semibold text-blossom mb-2">Nail Buffet · Create Your Own Set</p>
+          <h2 class="font-serif text-[36px] sm:text-[44px] font-semibold leading-[1.1] text-espresso">
+            Racik set sesuai gaya &amp; budget-mu
+          </h2>
+        </div>
+        <p class="text-muted text-[15px] tabular-nums">
+          Rentang harga <strong class="text-espresso font-semibold">Rp40.000 – Rp200.000</strong>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Tabbed Price Menu -->
+        <div class="lg:col-span-8 bg-white hairline rounded-[24px] p-6 sm:p-8">
+          <div class="border-b border-line mb-6 overflow-x-auto no-scrollbar">
+            <div id="priceTabs" class="flex items-center gap-6 sm:gap-8 min-w-max text-[14px]">
+              <button type="button" data-ptab="base" class="tab-btn active">Base Price</button>
+              <button type="button" data-ptab="addons" class="tab-btn">Add-Ons &amp; 3D</button>
+              <button type="button" data-ptab="extension" class="tab-btn">Extension</button>
+              <button type="button" data-ptab="presson" class="tab-btn">Press-On Set</button>
+            </div>
+          </div>
+
+          <div id="priceContent">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Lightweight Estimator Widget -->
+        <aside class="lg:col-span-4 bg-tint/65 hairline rounded-[24px] p-6 sm:p-7">
+          <p class="uppercase tracking-[0.14em] text-[11px] font-semibold text-blossom mb-1.5">Kalkulator Ringan</p>
+          <h3 class="font-serif text-[28px] font-semibold text-espresso mb-2">Estimasi Nail Buffet</h3>
+          <p class="text-[13px] text-muted mb-6">Simulasi cepat sebelum konsultasi dengan admin (bukan harga final).</p>
+
+          <div class="space-y-4">
+            <div>
+              <label for="estBase" class="block text-[12px] font-semibold text-espresso mb-1.5">Pilih Base</label>
+              <select id="estBase" class="w-full rounded-xl bg-white hairline px-3.5 py-2.5 text-[14px] text-espresso focus:outline-none focus:border-blossom">
+                <option value="40000" data-label="Pedicure / Nails Kaki Polos">Pedicure / Kaki Polos — Rp40.000</option>
+                <option value="50000" data-label="Manicure / Nails Tangan Polos" selected>Manicure / Tangan Polos — Rp50.000</option>
+                <option value="55000" data-label="Manicure Overlay">Manicure Overlay — Rp55.000</option>
+                <option value="50000" data-label="Press-On Nails Polos">Press-On Nails Polos — Rp50.000</option>
+                <option value="55000" data-label="Press-On Overlay">Press-On Overlay — Rp55.000</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="estExt" class="block text-[12px] font-semibold text-espresso mb-1.5">Pilih Extension</label>
+              <select id="estExt" class="w-full rounded-xl bg-white hairline px-3.5 py-2.5 text-[14px] text-espresso focus:outline-none focus:border-blossom">
+                <option value="0" data-label="Tanpa Extension" selected>Tanpa Extension — Rp0</option>
+                <option value="20000" data-label="Short Extension">Short — Rp20.000</option>
+                <option value="25000" data-label="Medium Extension">Medium — Rp25.000</option>
+                <option value="30000" data-label="Long Extension">Long — Rp30.000</option>
+                <option value="35000" data-label="Extra Long Extension">Extra Long — Rp35.000</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="estAddon" class="block text-[12px] font-semibold text-espresso mb-1.5">Add-On Desain (Opsional)</label>
+              <select id="estAddon" class="w-full rounded-xl bg-white hairline px-3.5 py-2.5 text-[14px] text-espresso focus:outline-none focus:border-blossom">
+                <option value="0" data-label="Tanpa Add-On" selected>Tanpa Add-On — Rp0</option>
+                <option value="5000" data-label="Glitter / Stiker / Rhinestone">Glitter / Stiker / Rhinestone — Rp5.000</option>
+                <option value="10000" data-label="Cat Eye / French / Ombre / 3D Simple">Cat Eye / French / Ombre — Rp10.000</option>
+                <option value="15000" data-label="Medium Drawing / 3D Gel Medium">Medium Drawing / 3D Medium — Rp15.000</option>
+                <option value="20000" data-label="Detailed Drawing / 3D Complex">Detailed Drawing / 3D Complex — Rp20.000+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-line flex items-baseline justify-between">
+            <span class="text-[13px] text-muted">Estimasi Total</span>
+            <strong id="estTotal" class="font-serif text-[32px] font-semibold text-espresso tabular-nums">Rp50.000</strong>
+          </div>
+
+          <a
+            id="estWaBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-blossom hover:bg-blossom-dark text-white text-[14px] font-medium transition-colors"
+          >
+            Kirim Estimasi ke WA
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STORY USAHA (#story) -->
+    <section id="story" class="max-w-[1180px] mx-auto px-5 sm:px-8 py-14 sm:py-20 border-t border-line">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <!-- Studio Visual -->
+        <div class="lg:col-span-5">
+          <div class="aspect-square w-full rounded-[24px] art-purely hairline flex flex-col items-center justify-center p-10 text-center">
+            <svg viewBox="0 0 180 180" class="w-40 h-40 mb-4" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="90" cy="90" r="78" stroke="#B86B77" stroke-opacity="0.35" stroke-width="1"/>
+              <circle cx="90" cy="90" r="64" stroke="#B86B77" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="3 4"/>
+              <path d="M90 126 C88 94 94 74 90 54" stroke="#8C6B6E" stroke-width="1.2"/>
+              <ellipse cx="90" cy="54" rx="10" ry="16" fill="#FFFFFF" stroke="#B86B77" stroke-opacity="0.45"/>
+              <ellipse cx="75" cy="70" rx="8" ry="13" transform="rotate(-40 75 70)" fill="#F3E7E9" stroke="#B86B77" stroke-opacity="0.35"/>
+              <ellipse cx="105" cy="70" rx="8" ry="13" transform="rotate(40 105 70)" fill="#F3E7E9" stroke="#B86B77" stroke-opacity="0.35"/>
+              <circle cx="90" cy="54" r="3" fill="#B86B77"/>
+            </svg>
+            <p class="font-serif italic text-[18px] text-espresso">Crafted with patience &amp; care</p>
+            <p class="text-[12px] uppercase tracking-[0.14em] text-muted mt-1">Aulia's Studio</p>
+          </div>
+        </div>
+
+        <!-- Story Copy & Pull-Quote -->
+        <div class="lg:col-span-7">
+          <p class="uppercase tracking-[0.16em] text-[12px] font-semibold text-blossom mb-3">Cerita Kami</p>
+          <blockquote class="font-serif text-[32px] sm:text-[42px] font-medium leading-[1.18] text-espresso mb-6">
+            “Nail art bukan sekadar hiasan—ini cara paling sederhana untuk merawat diri.”
+          </blockquote>
+          <p class="text-muted text-[16px] leading-[1.8] max-w-[58ch] mb-5">
+            Aulia's Blossom Nails didirikan karena adanya ketertarikan di bidang kecantikan, khususnya <em>nail art</em>. Awalnya, usaha ini berawal dari minat dan keinginan untuk mengembangkan keterampilan dalam menghias kuku.
+          </p>
+          <p class="text-muted text-[16px] leading-[1.8] max-w-[58ch]">
+            Dari ketertarikan tersebut, muncul ide untuk menjadikannya sebuah peluang usaha yang tidak hanya menghadirkan hasil rapi dan personal, tetapi juga ruang untuk terus berkreasi sesuai gaya dan anggaranmu.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK PEMESANAN (#booking) -->
+    <section id="booking" class="max-w-[1180px] mx-auto px-5 sm:px-8 pt-8 pb-20">
+      <div class="bg-tint hairline rounded-[28px] px-6 py-14 sm:px-14 sm:py-20 text-center">
+        <p class="uppercase tracking-[0.18em] text-[12px] font-semibold text-blossom mb-3">Kontak Pemesanan</p>
+        <h2 class="font-serif text-[38px] sm:text-[52px] font-semibold leading-[1.08] text-espresso mb-4">
+          Sudah nemu desain incaranmu?
+        </h2>
+        <p class="text-muted text-[15px] sm:text-[16px] leading-[1.7] max-w-[52ch] mx-auto mb-9">
+          Karena website ini berfokus sebagai katalog informasi tanpa transaksi langsung, silakan hubungi kami lewat WhatsApp untuk konfirmasi judul desain, ketersediaan jadwal, dan detail pemesanan.
+        </p>
+        <a
+          href="https://wa.me/628xxxxxxxxxx?text=Halo%20Aulia%27s%20Blossom%20Nails%2C%20aku%20mau%20konsultasi%20desain%20dan%20cek%20ketersediaan%20jadwal."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-blossom hover:bg-blossom-dark text-white text-[15px] font-medium transition-colors"
+        >
+          <span>Chat WhatsApp Sekarang</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-line py-8">
+    <div class="max-w-[1180px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-muted">
+      <p class="font-serif text-[18px] text-espresso">Aulia's Blossom Nails</p>
+      <p>Katalog online &amp; konsultasi desain via WhatsApp · © 2026</p>
+    </div>
+  </footer>
+
+  <!-- DESIGN DETAIL MODAL -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-sm">
+    <div class="modal-animate bg-white hairline rounded-[24px] max-w-[680px] w-full overflow-hidden grid grid-cols-1 sm:grid-cols-2 relative">
+      <button id="closeModal" aria-label="Tutup detail" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/90 hairline flex items-center justify-center text-espresso hover:bg-tint transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div id="modalArt" class="aspect-[4/3] sm:aspect-auto min-h-[220px] flex items-center justify-center p-6">
+        <span class="font-serif italic text-[16px] text-white/90 drop-shadow-sm">Preview Desain</span>
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <p id="modalCategory" class="text-[11px] uppercase tracking-[0.16em] text-blossom font-semibold mb-1.5"></p>
+          <h3 id="modalTitle" class="font-serif text-[32px] font-semibold leading-tight text-espresso mb-3"></h3>
+          <p id="modalDesc" class="text-[14px] text-muted leading-relaxed mb-5"></p>
+          <div class="bg-porcelain hairline rounded-xl px-4 py-3 mb-6">
+            <p class="text-[11px] uppercase tracking-[0.12em] text-muted mb-0.5">Estimasi Harga</p>
+            <p id="modalPrice" class="text-[16px] font-semibold text-espresso tabular-nums"></p>
+          </div>
+        </div>
+        <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-blossom hover:bg-blossom-dark text-white text-[14px] font-medium transition-colors">
+          Tanya Desain Ini di WA
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    const WA_NUMBER = '628xxxxxxxxxx';
+
+    // Data Katalog Desain
+    const catalogData = [
+      {
+        name: 'Crimson Gloss',
+        category: 'Minimalis',
+        desc: 'Kilau merah klasik yang bersih dan timeless.',
+        estimate: 'Rp50.000 – Rp85.000',
+        artClass: 'art-crimson',
+        darkText: false,
+      },
+      {
+        name: 'Purely Classic',
+        category: 'Minimalis',
+        desc: 'Tampilan natural clean-girl yang rapi untuk sehari-hari.',
+        estimate: 'Rp45.000 – Rp75.000',
+        artClass: 'art-purely',
+        darkText: true,
+      },
+      {
+        name: 'Cat Eye Aurora',
+        category: '3D & Charm',
+        desc: 'Efek pantulan cahaya lembut yang berubah sesuai sudut pandang.',
+        estimate: 'Rp65.000 – Rp120.000',
+        artClass: 'art-aurora',
+        darkText: true,
+      },
+      {
+        name: 'Tiger Silver',
+        category: 'Glam',
+        desc: 'Aksen metalik tegas untuk tampilan bold namun tetap rapi.',
+        estimate: 'Rp75.000 – Rp135.000',
+        artClass: 'art-tiger',
+        darkText: false,
+      },
+      {
+        name: 'Cherry Love',
+        category: 'Glam',
+        desc: 'Manis, segar, dan mudah dipadukan dengan berbagai outfit.',
+        estimate: 'Rp70.000 – Rp125.000',
+        artClass: 'art-cherry',
+        darkText: false,
+      },
+      {
+        name: 'Blossom Pearl',
+        category: '3D & Charm',
+        desc: 'Sentuhan bunga kecil dan mutiara yang feminin.',
+        estimate: 'Rp75.000 – Rp145.000',
+        artClass: 'art-blossom',
+        darkText: true,
+      },
+    ];
+
+    // Data Price List - Nail Buffet
+    const priceData = {
+      base: [
+        { name: 'Pedicure / Nails Kaki Polos', price: 'Rp40.000' },
+        { name: 'Manicure / Nails Tangan Polos', price: 'Rp50.000' },
+        { name: 'Manicure Overlay', price: 'Rp55.000' },
+        { name: 'Press-On Nails Polos', price: 'Rp50.000' },
+        { name: 'Press-On Overlay', price: 'Rp55.000' },
+      ],
+      addons: [
+        { name: 'Glitter', price: 'Rp5.000' },
+        { name: 'Stiker', price: 'Rp5.000' },
+        { name: 'Rhinestone / Crystal', price: 'Rp5.000' },
+        { name: 'Pearl / Beads', price: 'Rp5.000' },
+        { name: 'Overlay 10 jari', price: 'Rp5.000 – Rp10.000' },
+        { name: 'Small Charm', price: 'Rp5.000 – Rp10.000' },
+        { name: 'Simple Drawing', price: 'Rp10.000' },
+        { name: 'Mix 2 Colors', price: 'Rp10.000' },
+        { name: 'Mix 3 Colors or More', price: 'Rp10.000' },
+        { name: 'Chrome / Pearl', price: 'Rp10.000' },
+        { name: 'Cat Eye', price: 'Rp10.000' },
+        { name: 'French Tip', price: 'Rp10.000' },
+        { name: 'Ombre', price: 'Rp10.000' },
+        { name: 'Marble', price: 'Rp10.000' },
+        { name: '3D Gel Simple', price: 'Rp10.000' },
+        { name: 'Large Charm', price: 'Rp10.000 – Rp15.000' },
+        { name: 'Medium Drawing', price: 'Rp15.000' },
+        { name: '3D Gel Medium', price: 'Rp15.000' },
+        { name: 'Detailed Drawing', price: 'Rp20.000' },
+        { name: '3D Gel Complex', price: 'Rp20.000 – Rp30.000' },
+      ],
+      extension: [
+        { name: 'Short', price: 'Rp20.000' },
+        { name: 'Medium', price: 'Rp25.000' },
+        { name: 'Long', price: 'Rp30.000' },
+        { name: 'Extra Long', price: 'Rp35.000' },
+      ],
+    };
+
+    function buildWaLink(message) {
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    // Render Catalog Grid
+    const catalogGrid = document.getElementById('catalogGrid');
+    function renderCatalog(filter = 'Semua') {
+      const items = filter === 'Semua'
+        ? catalogData
+        : catalogData.filter(item => item.category === filter);
+
+      catalogGrid.innerHTML = items.map((item, idx) => {
+        const waMsg = `Halo Aulia's Blossom Nails, aku tertarik dengan desain "${item.name}" (${item.category}). Boleh tanya ketersediaan jadwal & detail ukurannya?`;
+        const textTone = item.darkText ? 'text-espresso/60' : 'text-white/80';
+        return `
+          <article class="bg-white hairline rounded-[20px] overflow-hidden flex flex-col group">
+            <div class="aspect-[3/4] ${item.artClass} relative overflow-hidden flex items-end p-5 transition-transform duration-500">
+              <span class="font-serif italic text-[14px] ${textTone} tracking-wide">Aulia's Curated</span>
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-blossom font-semibold mb-1">${item.category}</p>
+              <h3 class="font-serif text-[25px] font-semibold leading-tight text-espresso mb-1.5">${item.name}</h3>
+              <p class="text-[13.5px] text-muted leading-relaxed flex-1 mb-5">${item.desc}</p>
+              <div class="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  data-name="${item.name}"
+                  class="detail-trigger flex-1 px-4 py-2.5 rounded-full hairline bg-porcelain hover:border-blossom text-espresso text-[13px] font-medium transition-colors"
+                >
+                  Lihat Detail
+                </button>
+                <a
+                  href="${buildWaLink(waMsg)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 text-center px-4 py-2.5 rounded-full bg-blossom hover:bg-blossom-dark text-white text-[13px] font-medium transition-colors"
+                >
+                  Tanya di WA
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.detail-trigger').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.name));
+      });
+    }
+
+    // Catalog Filter Tabs
+    document.querySelectorAll('#catalogTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catalogTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCatalog(btn.dataset.filter);
+      });
+    });
+
+    // Modal Logic
+    const detailModal = document.getElementById('detailModal');
+    const modalArt = document.getElementById('modalArt');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalWaBtn = document.getElementById('modalWaBtn');
+
+    function openModal(name) {
+      const item = catalogData.find(d => d.name === name);
+      if (!item) return;
+
+      modalArt.className = `aspect-[4/3] sm:aspect-auto min-h-[240px] flex items-center justify-center p-6 ${item.artClass}`;
+      modalArt.innerHTML = `<span class="font-serif italic text-[18px] ${item.darkText ? 'text-espresso/65' : 'text-white/90'}">${item.name}</span>`;
+      modalCategory.textContent = item.category;
+      modalTitle.textContent = item.name;
+      modalDesc.textContent = item.desc;
+      modalPrice.textContent = item.estimate;
+      modalWaBtn.href = buildWaLink(`Halo Aulia's Blossom Nails, aku tertarik dengan desain "${item.name}" (${item.category}). Boleh tanya ketersediaan jadwal & estimasi pastinya?`);
+
+      detailModal.classList.remove('hidden');
+      detailModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModalFn() {
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeModal').addEventListener('click', closeModalFn);
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeModalFn();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !detailModal.classList.contains('hidden')) closeModalFn();
+    });
+
+    // Price List Tabs
+    const priceContent = document.getElementById('priceContent');
+    function renderPriceTab(tab) {
+      if (tab === 'presson') {
+        const waMsg = `Halo Aulia's Blossom Nails, aku mau konsultasi custom Press-On Nails (mulai Rp50.000). Boleh info cara ukur kuku & estimasi pengerjaannya?`;
+        priceContent.innerHTML = `
+          <div class="bg-porcelain hairline rounded-[20px] p-6 sm:p-7">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-blossom font-semibold mb-1.5">Signature Kit</p>
+            <h3 class="font-serif text-[32px] font-semibold text-espresso mb-1">Press-On Nails Custom</h3>
+            <p class="text-[18px] font-semibold text-espresso tabular-nums mb-4">Mulai Rp50.000</p>
+            <p class="text-[14px] text-muted leading-relaxed mb-5">
+              Sudah termasuk <em>kit</em> lengkap tanpa biaya ekstensi tambahan:
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[14px] text-espresso mb-6">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blossom"></span>Liquid Glue</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blossom"></span>Cuticle Pusher</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blossom"></span>Glue Tabs</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blossom"></span>Nail File</li>
+            </ul>
+            <a href="${buildWaLink(waMsg)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-6 py-2.5 rounded-full bg-blossom hover:bg-blossom-dark text-white text-[13.5px] font-medium transition-colors">
+              Konsultasi Press-On di WA
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      const rows = priceData[tab] || [];
+      priceContent.innerHTML = `
+        <div class="${tab === 'addons' ? 'grid grid-cols-1 sm:grid-cols-2 gap-x-8' : ''}">
+          ${rows.map(row => `
+            <div class="flex items-center justify-between gap-4 py-3.5 border-b border-line text-[14px]">
+              <span class="text-espresso">${row.name}</span>
+              <strong class="font-semibold text-espresso tabular-nums whitespace-nowrap">${row.price}</strong>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('#priceTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#priceTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPriceTab(btn.dataset.ptab);
+      });
+    });
+
+    // Live Estimator Widget
+    const estBase = document.getElementById('estBase');
+    const estExt = document.getElementById('estExt');
+    const estAddon = document.getElementById('estAddon');
+    const estTotal = document.getElementById('estTotal');
+    const estWaBtn = document.getElementById('estWaBtn');
+
+    function formatRupiah(num) {
+      return 'Rp' + num.toLocaleString('id-ID');
+    }
+
+    function updateEstimator() {
+      const baseVal = Number(estBase.value);
+      const extVal = Number(estExt.value);
+      const addonVal = Number(estAddon.value);
+      const total = baseVal + extVal + addonVal;
+
+      const baseLabel = estBase.options[estBase.selectedIndex].dataset.label;
+      const extLabel = estExt.options[estExt.selectedIndex].dataset.label;
+      const addonLabel = estAddon.options[estAddon.selectedIndex].dataset.label;
+
+      estTotal.textContent = formatRupiah(total);
+
+      const waMsg = `Halo Aulia's Blossom Nails, aku baru cek estimasi Nail Buffet:\n- Base: ${baseLabel}\n- Extension: ${extLabel}\n- Add-On: ${addonLabel}\nEstimasi total: ${formatRupiah(total)}. Boleh konsultasi detailnya?`;
+      estWaBtn.href = buildWaLink(waMsg);
+    }
+
+    [estBase, estExt, estAddon].forEach(el => el.addEventListener('change', updateEstimator));
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Initial Render
+    renderCatalog('Semua');
+    renderPriceTab('base');
+    updateEstimator();
+  </script>
+</body>
+</html>
