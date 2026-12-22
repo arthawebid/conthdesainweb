@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tea Cafe — Artisan Tea &amp; Brews</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #F9F7F2;
+      --surface: #FFFFFF;
+      --primary: #2C4A3E;      /* Deep Matcha Green */
+      --primary-dark: #1F362D;
+      --accent: #C5A065;       /* Warm Gold */
+      --ink: #1F2925;
+      --muted: #5F6C66;
+      --line: #E5E0D5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .navtitle, .footer-item h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Sticky Frosted-Glass Navbar */
+    .navbar-custom {
+      background: rgba(249, 247, 242, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 0.75rem 0;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .navtitle {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .navbar-custom .nav-link {
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      padding: 0.5rem 0.25rem;
+      transition: color 0.2s ease;
+    }
+
+    .navbar-custom .nav-link:hover,
+    .navbar-custom .nav-link.active {
+      color: var(--primary);
+    }
+
+    .navbar-custom .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .navbar-custom .nav-link:hover::after,
+    .navbar-custom .nav-link.active::after {
+      width: 100%;
+    }
+
+    .search-form .form-control {
+      border-radius: 999px 0 0 999px;
+      border-color: var(--line);
+      background: var(--surface);
+      padding-left: 1rem;
+    }
+
+    .search-form .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: none;
+    }
+
+    .search-form .btn {
+      border-radius: 0 999px 999px 0;
+      padding-left: 0.9rem;
+      padding-right: 1rem;
+    }
+
+    /* Buttons */
+    .btn-tea {
+      background-color: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+      font-weight: 500;
+      border: 1px solid var(--primary);
+      transition: all 0.25s ease;
+    }
+
+    .btn-tea:hover,
+    .btn-tea:focus {
+      background-color: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-tea {
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 999px;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-tea:hover {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .text-sage {
+      color: var(--primary);
+    }
+
+    /* Hero Carousel */
+    .hero-slide {
+      position: relative;
+      height: 78vh;
+      min-height: 460px;
+      max-height: 700px;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-fallback-1 {
+      background: radial-gradient(circle at 75% 30%, rgba(197, 160, 101, 0.28), transparent 45%),
+                  linear-gradient(135deg, #1F362D 0%, #2C4A3E 55%, #3E6253 100%);
+    }
+
+    .hero-fallback-2 {
+      background: radial-gradient(circle at 25% 25%, rgba(197, 160, 101, 0.25), transparent 45%),
+                  linear-gradient(135deg, #1C2E26 0%, #2F4F40 60%, #4C6B58 100%);
+    }
+
+    .hero-fallback-3 {
+      background: radial-gradient(circle at 70% 70%, rgba(197, 160, 101, 0.3), transparent 45%),
+                  linear-gradient(135deg, #21322B 0%, #2C4A3E 50%, #524A3E 100%);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(20, 34, 28, 0.82) 0%, rgba(20, 34, 28, 0.45) 55%, rgba(20, 34, 28, 0.2) 100%);
+    }
+
+    .hero-caption {
+      bottom: 50%;
+      transform: translateY(50%);
+      max-width: 560px;
+      left: 8%;
+      right: auto;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .eyebrow-dark {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .hero-caption h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .hero-caption p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 0;
+    }
+
+    /* Sections */
+    .section-padding {
+      padding: 5rem 0;
+    }
+
+    .bg-surface {
+      background-color: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* About */
+    .about-img-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 40px rgba(44, 74, 62, 0.08);
+      background: linear-gradient(145deg, #E8EFEA 0%, #D4E1D9 100%);
+      aspect-ratio: 4 / 5;
+    }
+
+    .imgabout {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .aboutdesc p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    /* Counting Section */
+    .counting {
+      width: 100%;
+      padding: 4.5rem 0;
+      background:
+        linear-gradient(rgba(28, 48, 40, 0.84), rgba(28, 48, 40, 0.84)),
+        url("https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?auto=format&fit=crop&w=1600&q=80") center/cover fixed;
+      color: #fff;
+    }
+
+    .count-box {
+      padding: 1.75rem 1rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .count-box:hover {
+      transform: translateY(-4px);
+      border-color: rgba(197, 160, 101, 0.55);
+    }
+
+    .count-box i {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .count-box .count {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .count-box h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.86);
+      margin: 0;
+    }
+
+    /* Menu Cards */
+    .menu-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--bg);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 32px rgba(44, 74, 62, 0.1);
+    }
+
+    .card-img-wrap {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #E8E3D9;
+    }
+
+    .menu-card .card-img-top {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .menu-card:hover .card-img-top {
+      transform: scale(1.06);
+    }
+
+    .menu-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .menu-card .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Booking Card */
+    .booking-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: clamp(1.75rem, 4vw, 3.25rem);
+      box-shadow: 0 18px 42px rgba(44, 74, 62, 0.06);
+    }
+
+    .booking-form .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .booking-form .form-control,
+    .booking-form .form-select {
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      padding: 0.65rem 0.9rem;
+      background-color: var(--bg);
+    }
+
+    .booking-form .form-control:focus,
+    .booking-form .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 0.2rem rgba(44, 74, 62, 0.14);
+      background-color: #fff;
+    }
+
+    /* Custom Confirmation Box */
+    .booking-confirmation {
+      display: none;
+      border-radius: 16px;
+      background-color: #EEF5F0;
+      border: 1px solid #C2DACB;
+      color: var(--primary-dark);
+      padding: 1rem 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-item h2 {
+      color: #fff;
+      font-size: 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-item p {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-item .timing h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .footer-item .info p {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-item .info i {
+      color: var(--accent);
+      width: 18px;
+    }
+
+    .footer-item .info a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+    }
+
+    .footer-item .info a:hover {
+      color: var(--accent);
+    }
+
+    .footer-item .gmail {
+      text-transform: none;
+    }
+
+    .footer-item .social {
+      display: flex;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    .footer-item .social a {
+      height: 38px;
+      width: 38px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .footer-item .social a:hover {
+      background-color: var(--accent);
+      color: var(--primary-dark);
+    }
+
+    .footer-bottom p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .footer-bottom span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Toast feedback for search */
+    .search-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1080;
+      background: var(--primary-dark);
+      color: #fff;
+      border: 1px solid rgba(197, 160, 101, 0.45);
+      border-radius: 14px;
+      padding: 0.85rem 1.2rem;
+      font-size: 0.88rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      display: none;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 767.98px) {
+      .hero-slide {
+        height: 64vh;
+        min-height: 410px;
+      }
+      .hero-caption {
+        left: 6%;
+        right: 6%;
+        text-align: center !important;
+      }
+      .hero-caption .d-flex {
+        justify-content: center;
+      }
+      .counting {
+        background-attachment: scroll;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Sticky Frosted-Glass Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-custom">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <!-- Inline SVG Botanical Tea Leaf Logo -->
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#2C4A3E"/>
+          <path d="M20 9C14 14 12 21 15 27C16.5 29.8 18.5 31 20 31C21.5 31 23.5 29.8 25 27C28 21 26 14 20 9Z" fill="#C5A065" fill-opacity="0.22" stroke="#C5A065" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M20 13V28" stroke="#F9F7F2" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M20 18L16.5 21.5M20 22.5L23.5 19" stroke="#F9F7F2" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <span class="navtitle">Tea Cafe</span>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#menu">Menu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#booking">Booking</a>
+          </li>
+        </ul>
+        <form id="searchForm" class="d-flex search-form" role="search">
+          <div class="input-group">
+            <input id="searchInput" class="form-control form-control-sm" type="search" placeholder="Cari teh..." aria-label="Search">
+            <button class="btn btn-sm btn-tea" type="submit" aria-label="Cari">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. Hero Carousel (3 Slides) -->
+  <header id="home">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4500">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+
+      <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="hero-slide hero-fallback-1">
+            <img class="hero-img" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1800&q=80" alt="Seduhan Teh Hangat Artisan" onerror="this.style.display='none'">
+            <div class="hero-overlay"></div>
+            <div class="carousel-caption text-start hero-caption">
+              <span class="eyebrow">Artisan Tea House</span>
+              <h1>Kehangatan di Setiap Seduhan</h1>
+              <p>Racikan daun teh pilihan yang diseduh perlahan untuk menemani momen tenang dan obrolan terbaik Anda.</p>
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <a href="#menu" class="btn btn-tea px-4 py-2">Lihat Menu</a>
+                <a href="#booking" class="btn btn-outline-light rounded-pill px-4 py-2">Booking Meja</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="hero-slide hero-fallback-2">
+            <img class="hero-img" src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=1800&q=80" alt="Daun Teh Pilihan" onerror="this.style.display='none'">
+            <div class="hero-overlay"></div>
+            <div class="carousel-caption text-start hero-caption">
+              <span class="eyebrow">Freshly Brewed Daily</span>
+              <h1>Aroma Alami dari Kebun Terbaik</h1>
+              <p>Setiap cangkir menghadirkan keseimbangan rasa floral, earthy, dan manis alami tanpa bahan tambahan berlebih.</p>
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <a href="#about" class="btn btn-tea px-4 py-2">Cerita Kami</a>
+                <a href="#menu" class="btn btn-outline-light rounded-pill px-4 py-2">Signature Menu</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <div class="hero-slide hero-fallback-3">
+            <img class="hero-img" src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1800&q=80" alt="Suasana Tea Cafe" onerror="this.style.display='none'">
+            <div class="hero-overlay"></div>
+            <div class="carousel-caption text-start hero-caption">
+              <span class="eyebrow">Cozy Atmosphere</span>
+              <h1>Ruang Nyaman untuk Bersantai</h1>
+              <p>Pesan meja favorit Anda untuk pertemuan santai, bekerja, atau merayakan momen spesial bersama orang terdekat.</p>
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <a href="#booking" class="btn btn-tea px-4 py-2">Reservasi Sekarang</a>
+                <a href="#menu" class="btn btn-outline-light rounded-pill px-4 py-2">Lihat Menu</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3. About Section -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <div class="about-img-wrap">
+            <img class="imgabout" src="https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?auto=format&fit=crop&w=900&q=80" alt="Tentang Tea Cafe" onerror="this.style.display='none'">
+          </div>
+        </div>
+        <div class="col-lg-7 aboutdesc">
+          <span class="eyebrow-dark">Tentang Kami</span>
+          <h2 class="section-title mt-2 mb-4">Our Tea Blends Are For Everyone</h2>
+          <p>
+            Di Tea Cafe, kami percaya bahwa secangkir teh yang baik mampu memperlambat waktu. Setiap racikan dibuat dari daun teh pilihan dengan teknik seduh yang tepat agar aroma dan karakternya tetap utuh.
+          </p>
+          <p>
+            Mulai dari teh hijau yang menyegarkan, oolong yang harum, hingga herbal infusion yang menenangkan—semuanya kami siapkan agar cocok untuk setiap selera dan suasana hati Anda.
+          </p>
+          <div class="row g-3 mt-3 pt-4 border-top" style="border-color: var(--line) !important;">
+            <div class="col-sm-4">
+              <div class="d-flex align-items-center gap-2">
+                <i class="fa-solid fa-leaf text-sage"></i>
+                <span class="fw-semibold small">100% Daun Pilihan</span>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="d-flex align-items-center gap-2">
+                <i class="fa-solid fa-mug-hot text-sage"></i>
+                <span class="fw-semibold small">Diseduh Segar</span>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="d-flex align-items-center gap-2">
+                <i class="fa-solid fa-couch text-sage"></i>
+                <span class="fw-semibold small">Ruang Nyaman</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Info / Counter Section -->
+  <section class="counting">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-6 col-md-3">
+          <div class="count-box">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <div class="count" data-target="50">50+</div>
+            <h3>Varian Produk</h3>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="count-box">
+            <i class="fa-regular fa-face-smile"></i>
+            <div class="count" data-target="500">500+</div>
+            <h3>Pelanggan Puas</h3>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="count-box">
+            <i class="fa-solid fa-award"></i>
+            <div class="count" data-target="300">300+</div>
+            <h3>Penghargaan</h3>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="count-box">
+            <i class="fa-solid fa-users"></i>
+            <div class="count" data-target="20">20+</div>
+            <h3>Tim Barista</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Signature Menu Grid (4 Cards) -->
+  <section id="menu" class="section-padding bg-surface">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="eyebrow-dark">Kurasi Spesial</span>
+        <h2 class="section-title mt-2">Our Signature Menu</h2>
+        <p class="text-muted mx-auto" style="max-width: 540px;">
+          Pilihan minuman teh favorit pelanggan kami yang disajikan hangat maupun dingin.
+        </p>
+      </div>
+
+      <div class="row g-4" id="menuGrid">
+        <!-- Card 1 -->
+        <div class="col-sm-6 col-lg-3 menu-item-col" data-name="matcha ceremonial signature">
+          <div class="card menu-card h-100">
+            <div class="card-img-wrap">
+              <img class="card-img-top" src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80" alt="Matcha Ceremonial" onerror="this.style.display='none'">
+            </div>
+            <div class="card-body d-flex flex-column p-4">
+              <span class="menu-tag">Signature</span>
+              <h5 class="card-title mt-1">Matcha Ceremonial</h5>
+              <p class="card-text text-muted small flex-grow-1">Matcha lembut dengan aroma khas dan keseimbangan rasa creamy yang pas.</p>
+              <a href="#booking" class="btn btn-outline-tea btn-sm mt-2">Pesan Sekarang</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-sm-6 col-lg-3 menu-item-col" data-name="earl grey blossom floral">
+          <div class="card menu-card h-100">
+            <div class="card-img-wrap">
+              <img class="card-img-top" src="https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=700&q=80" alt="Earl Grey Blossom" onerror="this.style.display='none'">
+            </div>
+            <div class="card-body d-flex flex-column p-4">
+              <span class="menu-tag">Floral</span>
+              <h5 class="card-title mt-1">Earl Grey Blossom</h5>
+              <p class="card-text text-muted small flex-grow-1">Perpaduan teh hitam bergamot klasik dengan sentuhan kelopak bunga kering.</p>
+              <a href="#booking" class="btn btn-outline-tea btn-sm mt-2">Pesan Sekarang</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-sm-6 col-lg-3 menu-item-col" data-name="honey chamomile herbal">
+          <div class="card menu-card h-100">
+            <div class="card-img-wrap">
+              <img class="card-img-top" src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=700&q=80" alt="Honey Chamomile" onerror="this.style.display='none'">
+            </div>
+            <div class="card-body d-flex flex-column p-4">
+              <span class="menu-tag">Herbal</span>
+              <h5 class="card-title mt-1">Honey Chamomile</h5>
+              <p class="card-text text-muted small flex-grow-1">Seduhan bunga chamomile hangat dengan madu alami untuk momen relaksasi.</p>
+              <a href="#booking" class="btn btn-outline-tea btn-sm mt-2">Pesan Sekarang</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-sm-6 col-lg-3 menu-item-col" data-name="roasted oolong classic">
+          <div class="card menu-card h-100">
+            <div class="card-img-wrap">
+              <img class="card-img-top" src="https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?auto=format&fit=crop&w=700&q=80" alt="Roasted Oolong" onerror="this.style.display='none'">
+            </div>
+            <div class="card-body d-flex flex-column p-4">
+              <span class="menu-tag">Classic</span>
+              <h5 class="card-title mt-1">Roasted Oolong</h5>
+              <p class="card-text text-muted small flex-grow-1">Aroma panggang lembut dengan aftertaste manis yang bersih dan menenangkan.</p>
+              <a href="#booking" class="btn btn-outline-tea btn-sm mt-2">Pesan Sekarang</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="noMenuMatch" class="text-center text-muted mt-4 d-none">
+        Varian teh yang dicari tidak ditemukan. <button id="resetSearchBtn" type="button" class="btn btn-link p-0 text-sage fw-semibold">Tampilkan semua</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Booking Table Now Section -->
+  <section id="booking" class="section-padding">
+    <div class="container">
+      <div class="booking-card">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5 text-center text-lg-start pe-lg-4">
+            <!-- Inline SVG Emblem -->
+            <div class="mb-3 d-inline-block">
+              <svg width="56" height="56" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="20" cy="20" r="19" fill="#2C4A3E"/>
+                <path d="M20 9C14 14 12 21 15 27C16.5 29.8 18.5 31 20 31C21.5 31 23.5 29.8 25 27C28 21 26 14 20 9Z" fill="#C5A065" fill-opacity="0.22" stroke="#C5A065" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M20 13V28" stroke="#F9F7F2" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M20 18L16.5 21.5M20 22.5L23.5 19" stroke="#F9F7F2" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="eyebrow-dark d-block">Reservasi</span>
+            <h2 class="section-title mt-1 mb-3">Booking Table Now</h2>
+            <p class="text-muted">
+              Silakan pesan meja untuk acara yang Anda jadwalkan. Tim kami akan menyiapkan tempat ternyaman sebelum kedatangan Anda.
+            </p>
+            <div class="mt-4 d-flex flex-column gap-2 small text-muted">
+              <div><i class="fa-regular fa-clock text-sage me-2"></i> Buka Setiap Hari: 09.00 – 22.00</div>
+              <div><i class="fa-solid fa-phone text-sage me-2"></i> +62 812-3456-7890</div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <form id="bookingForm" class="booking-form">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="bookName" class="form-label">Nama Pemesan</label>
+                  <input id="bookName" type="text" class="form-control" placeholder="Nama lengkap Anda" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="bookPhone" class="form-label">Nomor Telepon</label>
+                  <input id="bookPhone" type="tel" class="form-control" placeholder="08xxxxxxxxxx" required>
+                </div>
+                <div class="col-12">
+                  <label for="bookTable" class="form-label">Pilihan Meja</label>
+                  <select id="bookTable" class="form-select">
+                    <option value="Meja 1 — Window Seat (2 orang)">Meja 1 — Window Seat (2 orang)</option>
+                    <option value="Meja 2 — Indoor Cozy (4 orang)">Meja 2 — Indoor Cozy (4 orang)</option>
+                    <option value="Meja 3 — Garden Terrace (4 orang)">Meja 3 — Garden Terrace (4 orang)</option>
+                    <option value="Meja 4 — Private Corner (6 orang)">Meja 4 — Private Corner (6 orang)</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label for="bookGuests" class="form-label">Jumlah Tamu</label>
+                  <input id="bookGuests" type="number" class="form-control" min="1" max="12" placeholder="Orang" required>
+                </div>
+                <div class="col-md-4">
+                  <label for="bookDate" class="form-label">Tanggal</label>
+                  <input id="bookDate" type="date" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                  <label for="bookTime" class="form-label">Jam</label>
+                  <input id="bookTime" type="time" class="form-control" required>
+                </div>
+                <div class="col-12 pt-2">
+                  <button type="submit" class="btn btn-tea w-100 py-2">
+                    <i class="fa-regular fa-calendar-check me-2"></i> Order Meja
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Interactive Confirmation Alert (No reload) -->
+            <div id="bookingConfirm" class="booking-confirmation" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Footer Modern Deep Matcha -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+        <div class="col-md-4 footer-item">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="20" cy="20" r="19" fill="#2C4A3E" stroke="#C5A065" stroke-opacity="0.5"/>
+              <path d="M20 9C14 14 12 21 15 27C16.5 29.8 18.5 31 20 31C21.5 31 23.5 29.8 25 27C28 21 26 14 20 9Z" fill="#C5A065" fill-opacity="0.22" stroke="#C5A065" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M20 13V28" stroke="#F9F7F2" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <h2 class="mb-0">Tea Cafe</h2>
+          </div>
+          <p>Menyajikan kehangatan daun teh pilihan dalam ruang yang tenang dan modern untuk setiap cerita Anda.</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-4 footer-item">
+          <h2>Opening Hours</h2>
+          <div class="timing">
+            <h3>Senin – Jumat</h3>
+            <p>09.00 – 21.30 WITA</p>
+            <h3 class="mt-3">Sabtu – Minggu</h3>
+            <p>08.30 – 22.30 WITA</p>
+          </div>
+        </div>
+
+        <div class="col-md-4 footer-item">
+          <h2>Contact Info</h2>
+          <div class="info">
+            <p><i class="fa-solid fa-location-dot"></i> Jl. Contoh Tea Garden No. 12</p>
+            <p><i class="fa-solid fa-phone"></i> +62 812-3456-7890</p>
+            <p><i class="fa-solid fa-envelope"></i> <a href="mailto:halo@teacafe.id" class="gmail">halo@teacafe.id</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center pt-4">
+        <p class="mb-0">&copy; 2026 <span>Tea Cafe</span>. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast feedback -->
+  <div id="searchToast" class="search-toast"></div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Set default minimum booking date to today
+    const dateInput = document.getElementById('bookDate');
+    if (dateInput) {
+      dateInput.min = new Date().toISOString().split('T')[0];
+    }
+
+    // Interactive Search Filter for Signature Menu
+    const searchForm = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchInput');
+    const menuCols = document.querySelectorAll('.menu-item-col');
+    const noMenuMatch = document.getElementById('noMenuMatch');
+    const resetSearchBtn = document.getElementById('resetSearchBtn');
+    const searchToast = document.getElementById('searchToast');
+
+    function showToast(msg) {
+      searchToast.textContent = msg;
+      searchToast.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        searchToast.style.display = 'none';
+      }, 2800);
+    }
+
+    function filterMenu(query) {
+      const q = query.trim().toLowerCase();
+      let visibleCount = 0;
+
+      menuCols.forEach(col => {
+        const text = col.dataset.name || '';
+        const match = !q || text.includes(q);
+        col.classList.toggle('d-none', !match);
+        if (match) visibleCount++;
+      });
+
+      noMenuMatch.classList.toggle('d-none', visibleCount > 0);
+      return visibleCount;
+    }
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = searchInput.value;
+      const count = filterMenu(q);
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+      if (q.trim()) {
+        showToast(count > 0 ? `Ditemukan ${count} menu untuk "${q.trim()}".` : `Tidak ada hasil untuk "${q.trim()}".`);
+      }
+    });
+
+    resetSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      filterMenu('');
+    });
+
+    // Interactive Booking Form Confirmation (No page reload)
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingConfirm = document.getElementById('bookingConfirm');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('bookName').value.trim();
+      const phone = document.getElementById('bookPhone').value.trim();
+      const table = document.getElementById('bookTable').value;
+      const guests = document.getElementById('bookGuests').value;
+      const date = document.getElementById('bookDate').value;
+      const time = document.getElementById('bookTime').value;
+
+      bookingConfirm.innerHTML = `
+        <div class="d-flex align-items-start gap-2">
+          <i class="fa-solid fa-circle-check text-success mt-1"></i>
+          <div>
+            <strong>Reservasi berhasil dikirim!</strong><br>
+            <span class="small">
+              Terima kasih, <strong>${name}</strong> (${phone}). Permintaan untuk <strong>${table}</strong> (${guests} tamu) pada <strong>${date}</strong> pukul <strong>${time}</strong> telah kami catat.
+            </span>
+          </div>
+        </div>
+      `;
+      bookingConfirm.style.display = 'block';
+      bookingForm.reset();
+      if (dateInput) {
+        dateInput.min = new Date().toISOString().split('T')[0];
+      }
+      bookingConfirm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>
